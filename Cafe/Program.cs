@@ -14,12 +14,13 @@ builder.Services.AddDbContext<AppDbContext>(ops =>
         )
     );
 
-builder.Services.AddIdentity<AppUser, IdentityRole>(opt =>
+builder.Services.AddIdentity<AppUser, IdentityRole>(ops =>
 {
-    opt.Password.RequireNonAlphanumeric = true;
-    opt.Password.RequiredLength = 8;
-    opt.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(1);
-    opt.Lockout.MaxFailedAccessAttempts = 6;
+    ops.Password.RequireNonAlphanumeric = true;
+    ops.Password.RequiredLength = 8;
+    ops.Lockout.AllowedForNewUsers = true;
+    ops.Lockout.MaxFailedAccessAttempts = 5;
+    ops.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(3);
 }).AddEntityFrameworkStores<AppDbContext>().AddDefaultTokenProviders();
 
 var app = builder.Build();
@@ -30,6 +31,8 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+
+app.UseAuthentication();
 app.UseAuthorization();
 
 

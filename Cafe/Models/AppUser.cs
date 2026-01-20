@@ -2,8 +2,8 @@
 
 namespace Cafe.Models
 {
-    public class AppUser:IdentityUser
+    public class AppUser: IdentityUser
     {
-        public string Name { get; set; }
+        public string FullName { get; set; }
     }
 }

@@ -67,7 +67,7 @@
 
                 <ul class="nav navbar-nav navbar-right">
 
-                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    @if ( User.Identity.IsAuthenticated)
                     {
                         <li><a href="#" class="nav-item nav-link">@User.Identity.Name</a></li>
                         <li><a asp-action="logout" asp-controller="account" class="nav-item nav-link">Logout</a></li>

@@ -1,76 +1,113 @@
 ﻿using Cafe.Models;
-using Cafe.ViewModels;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
+using Cafe.ViewModels;
+using Cafe.Utilities.Enums;
 
 namespace Cafe.Controllers
 {
     public class AccountController : Controller
     {
-        private readonly UserManager<AppUser> _userManager;
-        private readonly SignInManager<AppUser> _signInManager;
-        public AccountController(UserManager<AppUser> userManager, SignInManager<AppUser> signInManager)
+        private readonly UserManager<AppUser> userManager;
+        private readonly SignInManager<AppUser> signInManager;
+        private readonly RoleManager<IdentityRole> roleManager;
+
+        public AccountController(UserManager<AppUser> userManager, SignInManager<AppUser> signInManager, RoleManager<IdentityRole> roleManager)
         {
-            _userManager = userManager;
-            _signInManager = signInManager;
+            this.userManager = userManager;
+            this.signInManager = signInManager;
+            this.roleManager = roleManager;
         }
+
         public IActionResult Register()
         {
             return View();
+        }
+        [HttpPost]
+        public async Task<ActionResult> Register(RegisterVM registerVM)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(registerVM);
+            }
+
+            AppUser appUser = new AppUser()
+            {
+                FullName = registerVM.FullName,
+                UserName = registerVM.UserName
+            };
+
+            string userRole = UserRole.Member.ToString();
+
+            if (!await userManager.Users.AnyAsync())
+            {
+                userRole = UserRole.Admin.ToString();
+            }
+
+            IdentityResult result = await userManager.CreateAsync(appUser, registerVM.Password);
+
+            if (!result.Succeeded)
+            {
+                foreach (var error in result.Errors)
+                {
+                    ModelState.AddModelError(string.Empty, error.Description);
+                    return View();
+                }
+            }
+
+            await userManager.AddToRoleAsync(appUser, userRole);
+
+            await signInManager.SignInAsync(appUser, false);
+
+            return RedirectToAction(nameof(HomeController.Index), "Home");
         }
         public IActionResult Login()
         {
             return View();
         }
         [HttpPost]
-        public async Task<IActionResult> Register(RegisterVM registerVM)
+        public async Task<ActionResult> Login(LoginVM loginVM)
         {
             if (!ModelState.IsValid)
             {
-                return View(registerVM);
+                return View(loginVM);
             }
-            AppUser user = new AppUser()
+
+            AppUser? appUser = await userManager.Users.FirstOrDefaultAsync(u => u.UserName == loginVM.UserName);
+
+            if (appUser == null)
             {
-                Name = registerVM.Name,
-                UserName = registerVM.UserName
-            };
-            IdentityResult result = await _userManager.CreateAsync(user, registerVM.Password);
+                ModelState.AddModelError(string.Empty, "Username or Password is invalid");
+                return View(loginVM);
+            }
+
+            var result = await signInManager.PasswordSignInAsync(appUser, loginVM.Password, true, true);
+
             if (!result.Succeeded)
             {
-                foreach (IdentityError error in result.Errors)
-                {
-                    ModelState.AddModelError("", error.Description);
-                }
-                return View(registerVM);
+                ModelState.AddModelError(string.Empty, "Username or Password is invalid");
+                return View(loginVM);
             }
-            await _signInManager.SignInAsync(user,true);
+
             return RedirectToAction("Index", "Home");
         }
-        [HttpPost]
-        public async Task<IActionResult> Login(LoginVM loginVM)
-        {
-            if (!ModelState.IsValid)
-            {
-                return View(loginVM);
-            }
-            AppUser user = await _userManager.FindByNameAsync(loginVM.UserName);
-            if (user == null)
-            {
-                ModelState.AddModelError("", "User not found");
-                return View(loginVM);
-            }
-            var result = await _signInManager.PasswordSignInAsync(user, loginVM.Password, true, false);
-            if (result.Succeeded)
-            {
-                return RedirectToAction("Index", "Home");
-            }
-            ModelState.AddModelError("", "User not found");
-            return View(loginVM);
-        }
+
         public async Task<IActionResult> Logout()
         {
-            await _signInManager.SignOutAsync();
+            await signInManager.SignOutAsync();
             return RedirectToAction("Index", "Home");
+        }
+        public async Task<IActionResult> CreateRoles()
+        {
+            foreach(var role in Enum.GetNames(typeof(UserRole)))
+            {
+                if (! await roleManager.RoleExistsAsync(role))
+                {
+                    await roleManager.CreateAsync(new IdentityRole(role));
+                }
+            }
+            return Content("Rollar yaradildi!");
         }
     }
 }
