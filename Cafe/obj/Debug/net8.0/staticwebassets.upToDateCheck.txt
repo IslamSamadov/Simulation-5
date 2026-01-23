@@ -127,6 +127,8 @@ wwwroot\assets\fonts\fontawesome-webfont.ttf
 wwwroot\assets\fonts\fontawesome-webfont.woff
 wwwroot\assets\fonts\fontawesome-webfont.woff2
 wwwroot\assets\fonts\FontAwesome.otf
+wwwroot\assets\images\24994224-a35b-4803-8eb3-3823a34fd966_team-image1.jpg
+wwwroot\assets\images\a6491a38-1377-40b8-9375-7395644e7f70_wallpaperflare.com_wallpaper.jpg
 wwwroot\assets\images\about-image.jpg
 wwwroot\assets\images\footer-open-hour-bg.jpg
 wwwroot\assets\images\menu-image1.jpg

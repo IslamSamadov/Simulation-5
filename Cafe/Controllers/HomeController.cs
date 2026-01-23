@@ -15,7 +15,7 @@ namespace Cafe.Controllers
         }
         public async Task<ActionResult> Index()
         {
-            List<Worker> workers = await appDbContext.Workers.Include(w => w.Position).ToListAsync();
+            List<Worker> workers = await appDbContext.Workers.ToListAsync();
             return View(workers);
         }
     }

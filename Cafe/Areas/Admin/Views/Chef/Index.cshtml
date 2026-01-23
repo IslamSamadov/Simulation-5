@@ -6,8 +6,7 @@
         <div class="card">
             <div class="card-body">
                 <h4 class="card-title">Striped Table</h4>
-                <a class="btn btn-success" asp-controller="chef" asp-action="create">Add Chef</a>
-                <a class="btn btn-success" asp-controller="position" asp-action="index">Positions</a>
+                <a class="btn btn-success" asp-area="admin" asp-controller="chef" asp-action="create">Add Chef</a>
                 <div class="table-responsive">
                     <table class="table table-striped">
                         <thead>
@@ -24,24 +23,24 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach(Worker worker in Model)
+                            @foreach (Worker worker in Model)
                             {
                                 <tr>
-                                <td class="py-1">
-                                    <img src="~/assets/images/@worker.ImageURL" alt="image" />
-                                </td>
-                                <td>
-                                    @worker.Name
-                                </td>
-                                <td>
-                                    @worker.Position.Title
-                                </td>
-                                <td>
-                                    <button class="btn btn-primary">Update</button>
-                                    <button class="btn btn-danger">Delete</button>
-                                    <button class="btn btn-warning">Detail</button>
-                                </td>
-                            </tr>
+                                    <td class="py-1">
+                                        <img src="~/assets/images/@worker.ImageURL" alt="image" />
+                                    </td>
+                                    <td>
+                                        @worker.Name
+                                    </td>
+                                    <td>
+                                        @worker.Position
+                                    </td>
+                                    <td>
+                                        <a asp-route-id="@worker.Id" class="btn btn-primary">Update</a>
+                                        <a asp-route-id="@worker.Id" asp-action="delete" class="btn btn-danger">Delete</a>
+                                        <a asp-route-id="@worker.Id" class="btn btn-warning">Detail</a>
+                                    </td>
+                                </tr>
                             }
                         </tbody>
                     </table>

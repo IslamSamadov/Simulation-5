@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\islam\\Source\\Repos\\Simulation-5\\Cafe\\Cafe.csproj": {}
+    "C:\\Users\\islam\\source\\repos\\Simulation-5\\Cafe\\Cafe.csproj": {}
   },
   "projects": {
-    "C:\\Users\\islam\\Source\\Repos\\Simulation-5\\Cafe\\Cafe.csproj": {
+    "C:\\Users\\islam\\source\\repos\\Simulation-5\\Cafe\\Cafe.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\islam\\Source\\Repos\\Simulation-5\\Cafe\\Cafe.csproj",
+        "projectUniqueName": "C:\\Users\\islam\\source\\repos\\Simulation-5\\Cafe\\Cafe.csproj",
         "projectName": "Cafe",
-        "projectPath": "C:\\Users\\islam\\Source\\Repos\\Simulation-5\\Cafe\\Cafe.csproj",
+        "projectPath": "C:\\Users\\islam\\source\\repos\\Simulation-5\\Cafe\\Cafe.csproj",
         "packagesPath": "C:\\Users\\islam\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\islam\\Source\\Repos\\Simulation-5\\Cafe\\obj\\",
+        "outputPath": "C:\\Users\\islam\\source\\repos\\Simulation-5\\Cafe\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

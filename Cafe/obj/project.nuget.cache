@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "mzUgaDy3dxw=",
+  "dgSpecHash": "24Qx17BmAhI=",
   "success": true,
-  "projectFilePath": "C:\\Users\\islam\\Source\\Repos\\Simulation-5\\Cafe\\Cafe.csproj",
+  "projectFilePath": "C:\\Users\\islam\\source\\repos\\Simulation-5\\Cafe\\Cafe.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\islam\\.nuget\\packages\\azure.core\\1.25.0\\azure.core.1.25.0.nupkg.sha512",
     "C:\\Users\\islam\\.nuget\\packages\\azure.identity\\1.7.0\\azure.identity.1.7.0.nupkg.sha512",

@@ -8,6 +8,5 @@ namespace Cafe.DAL
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
         public DbSet<Worker> Workers { get; set; }
-        public DbSet<Job> Positions { get; set; }
     }
 }
